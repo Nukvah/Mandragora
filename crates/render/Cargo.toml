@@ -1,0 +1,14 @@
+[package]
+name = "mandragora-render"
+description = "Turns a document into pixels on the GPU (Vello backend behind a trait)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+mandragora-doc.workspace = true
+vello.workspace = true
+
+[dev-dependencies]
+pollster = "0.4"
