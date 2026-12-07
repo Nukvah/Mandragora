@@ -27,6 +27,7 @@ crates/
   tools/    mandragora-tools   ToolKind list, Tool trait, ToolBox. Every tool is a placeholder.
   app/      mandragora         eframe app: menu bar, tool palette, layers, properties,
                                status bar, and the canvas widget that shows the render.
+                               fonts.rs embeds the UI font (Funnel Sans, in assets/fonts/).
 ```
 
 The canvas renders into an offscreen texture only when something changed, and
@@ -82,3 +83,11 @@ Each line becomes its own step and pull request.
 - [ ] Layers: create, reorder, hide, lock
 - [ ] File format, SVG import/export, PNG export
 - [ ] Type tool
+
+## License
+
+Mandragora's code is licensed under MIT or Apache-2.0, at your option.
+
+The UI font, [Funnel Sans](https://github.com/Dicotype/Funnel), is embedded from
+`crates/app/assets/fonts/` and is licensed separately under the SIL Open Font
+License 1.1 (`crates/app/assets/fonts/OFL.txt`).

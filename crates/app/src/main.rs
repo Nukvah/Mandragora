@@ -5,6 +5,7 @@
 
 mod app;
 mod canvas;
+mod fonts;
 mod panels;
 
 fn main() -> eframe::Result {

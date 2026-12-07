@@ -26,6 +26,7 @@ pub struct Status {
 
 impl MandragoraApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
+        crate::fonts::install(&cc.egui_ctx);
         Self {
             doc: Document::sample(),
             history: History,
