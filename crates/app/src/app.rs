@@ -45,20 +45,19 @@ impl eframe::App for MandragoraApp {
             .resizable(false)
             .exact_size(44.0)
             .show(ui, |ui| panels::tools::show(ui, self));
-        egui::Panel::right("side_panels")
-            .default_size(260.0)
-            .size_range(200.0..=420.0)
-            .show(ui, |ui| {
-                panels::layers::show(ui, self);
-                ui.separator();
-                panels::properties::show(ui, self);
-            });
-        egui::CentralPanel::default()
+        egui::Panel::right("side_tools")
+            .resizable(false)
+            .exact_size(44.0)
+            .show(ui, |ui| panels::side_tools::show(ui, self));
+        let canvas_rect = egui::CentralPanel::default()
             .frame(egui::Frame::NONE)
             .show(ui, |ui| {
                 let response = self.canvas.ui(ui, frame, &self.doc);
                 self.handle_canvas_input(ui, &response);
-            });
+                response.rect
+            })
+            .inner;
+        panels::layers::window(ui.ctx(), canvas_rect, self);
     }
 }
 

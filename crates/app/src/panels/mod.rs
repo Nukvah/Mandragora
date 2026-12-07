@@ -3,7 +3,7 @@
 
 pub mod layers;
 pub mod menu;
-pub mod properties;
+pub mod side_tools;
 pub mod status;
 pub mod tools;
 
