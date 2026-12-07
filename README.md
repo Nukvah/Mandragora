@@ -43,6 +43,25 @@ Linux needs the usual windowing libraries (`libxkbcommon-x11`, `libwayland`,
 X11 libs) and a Vulkan driver. Vello needs compute shaders, so the canvas shows
 an error message if the GPU backend doesn't support them.
 
+### Windows
+
+Needs Rust with the MSVC toolchain (from [rustup](https://rustup.rs)) and the
+Visual Studio C++ build tools. The repository root has scripts for building and
+running; the `.cmd` versions work from `cmd`, Explorer or PowerShell even where
+running `.ps1` scripts is not allowed.
+
+```powershell
+.\run.cmd              # build if needed and run (debug)
+.\run.cmd -Release     # optimized build, the one to use for real work
+.\build.cmd            # build only (debug); add -Release for the optimized build
+.\build.cmd -Test      # run the tests
+```
+
+`run.ps1` and `build.ps1` take the same switches, and any other arguments are
+passed on to cargo.
+
+### Tests and lints
+
 ```sh
 cargo test        # unit tests + GPU smoke test (skipped when no GPU is present)
 cargo clippy --all-targets
