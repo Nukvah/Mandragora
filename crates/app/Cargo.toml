@@ -1,0 +1,14 @@
+[package]
+name = "mandragora"
+description = "Mandragora vector editor: the desktop app."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+mandragora-doc.workspace = true
+mandragora-render.workspace = true
+mandragora-tools.workspace = true
+eframe.workspace = true
+egui-wgpu.workspace = true
